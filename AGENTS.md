@@ -65,8 +65,8 @@ Enforce **strict forward-only information dependency** (`只在后文引用前�
   - Always draw process, pipeline, and architecture-flow diagrams with fenced `mermaid` blocks (`flowchart TD` by default so diagrams render at readable 1:1 font size inside narrow VitePress columns; avoid wide multi-node `flowchart LR` that shrinks text down; use `sequenceDiagram` or `stateDiagram-v2` where appropriate). Never use plain-text / ASCII box-and-arrow diagrams for flows.
   - Quote Mermaid node and edge labels containing parentheses, slashes, or special characters (e.g. `A["入口节点（网关）"]`), and avoid HTML tags inside labels.
 - **Contextual Failure Modes**: Surface 1–3 concrete production failure modes (and engineering mitigations) right where the underlying mechanism is explained, using VitePress `::: danger` or `::: warning` callouts.
-- **Diagnostic 4-option (A/B/C/D) self-check & clean ending**:
-  - Close every article with 1 realistic production engineering scenario and 4 choices (`A`, `B`, `C`, `D`), where the 3 distractors target genuine misconceptions from different sections of the article.
+- **Diagnostic 4-option (A/B/C/D) end-of-chapter problem & clean ending**:
+  - Close every article with a section titled `思考题` containing 1 realistic engineering problem (written in natural prose, without stiff labels like `场景自检` or `场景：`) and 4 choices (`A`, `B`, `C`, `D`), where the 3 distractors target genuine misconceptions from different sections of the article.
   - Put a crisp per-option breakdown (`A/B/C/D` 逐项解析) inside VitePress collapsible `::: details 参考解析`, then end cleanly with no repetitive summary recap.
 - **Mandatory final DRY pass (Don't Repeat Yourself)**:
   - Each slot has one distinct job: flowcharts show topology and stage transitions only; prose unpacks each stage once without repeating diagram captions or adjacent tables.
@@ -78,4 +78,4 @@ Enforce **strict forward-only information dependency** (`只在后文引用前�
 3. Are all flow/process diagrams drawn with `mermaid flowchart` (zero plain-text / ASCII flow diagrams)?
 4. Does every technical term and acronym have a parenthetical English translation on first mention?
 5. Are there zero buzzwords, hyperbolic adjectives, colloquial jumps, emojis, dangling subjectless transitions, or drafting leftovers?
-6. Did the article pass a DRY pass and end cleanly with a 4-option (A/B/C/D) diagnostic scenario quiz + per-option breakdown?
+6. Did the article pass a DRY pass and end cleanly with a natural `思考题` (4-option A/B/C/D diagnostic problem + per-option breakdown)?
