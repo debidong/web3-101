@@ -1,0 +1,23 @@
+# Node / VitePress
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Go build outputs
+labs/**/bin/
+*.exe
+*.test
+*.out
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

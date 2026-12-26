@@ -1,0 +1,17 @@
+{
+  "name": "web3-101",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web3 backend engineering notes and Go labs from an SRE & first-principles perspective",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "mermaid": "^11.4.1",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}
