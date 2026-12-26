@@ -58,7 +58,10 @@ $$\text{TotalFee} = \text{gasUsed} \times \text{effectiveGasPrice}$$
 
 三者决出最终实际成交单价的公式为：
 
-$$\text{effectiveGasPrice} = \min(\text{maxFeePerGas},\ \text{baseFeePerGas} + \text{maxPriorityFeePerGas})$$
+$$\begin{aligned}
+\text{effectiveGasPrice} = \min\big(&\text{maxFeePerGas}, \\
+&\text{baseFeePerGas} + \text{maxPriorityFeePerGas}\big)
+\end{aligned}$$
 
 举一个具体数值例子：假设当前区块 `baseFeePerGas = 20 Gwei`，用户设置 `maxFeePerGas = 60 Gwei`、`maxPriorityFeePerGas = 3 Gwei`。最终结算单价并非封顶价 `60`，而是 $\min(60,\ 20 + 3) = 23\ \text{Gwei}$，其中 `20 Gwei` 销毁，`3 Gwei` 归验证者。
 
@@ -88,7 +91,7 @@ $$\text{effectiveGasPrice} = \min(\text{maxFeePerGas},\ \text{baseFeePerGas} + \
 在学习编码时，最容易与 ABI 混淆的是另一个缩写 **递归长度前缀编码（RLP，Recursive Length Prefix）**。两者压根不在同一层级：
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["业务调用：transfer(收款人, 金额)"] -->|"1. ABI 编码（应用层接口协议）"| B["填充到交易的 data 字段"]
     B -->|"2. 连同 chainId/nonce/to/value/Gas 一起做 RLP 编码"| C["整笔交易的紧凑字节流"]
     C -->|"3. 私钥签名后广播"| D["网络传输 / 哈希计算 / 节点落盘"]

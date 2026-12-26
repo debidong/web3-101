@@ -62,8 +62,8 @@ Enforce **strict forward-only information dependency** (`只在后文引用前�
 ## 7. Diagrams, Failure Modes, Self-Check & DRY Pass
 
 - **Mermaid flowcharts only for process diagrams (`表示流程的图使用 mermaid flowchart 绘制，不要用 plain text`)**:
-  - Always draw process, pipeline, and architecture-flow diagrams with fenced `mermaid` blocks (`flowchart LR` / `flowchart TD`, or `sequenceDiagram` / `stateDiagram-v2` where appropriate). Never use plain-text / ASCII box-and-arrow diagrams for flows.
-  - Quote Mermaid node and edge labels containing parentheses, slashes, or special characters (e.g. `A["RPC 节点（入口网关）"]`), and avoid HTML tags inside labels.
+  - Always draw process, pipeline, and architecture-flow diagrams with fenced `mermaid` blocks (`flowchart TD` by default so diagrams render at readable 1:1 font size inside narrow VitePress columns; avoid wide multi-node `flowchart LR` that shrinks text down; use `sequenceDiagram` or `stateDiagram-v2` where appropriate). Never use plain-text / ASCII box-and-arrow diagrams for flows.
+  - Quote Mermaid node and edge labels containing parentheses, slashes, or special characters (e.g. `A["入口节点（网关）"]`), and avoid HTML tags inside labels.
 - **Contextual Failure Modes**: Surface 1–3 concrete production failure modes (and engineering mitigations) right where the underlying mechanism is explained, using VitePress `::: danger` or `::: warning` callouts.
 - **Diagnostic 4-option (A/B/C/D) self-check & clean ending**:
   - Close every article with 1 realistic production engineering scenario and 4 choices (`A`, `B`, `C`, `D`), where the 3 distractors target genuine misconceptions from different sections of the article.
